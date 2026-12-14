@@ -1,0 +1,56 @@
+/* Spluggy front-end styles. All visual values come from CSS variables set on each bar. */
+:root{--topnote-admin-offset:0px}
+.topnote{--tn-bg:#14213d;--tn-text:#fff;--tn-btn-bg:#fca311;--tn-btn-text:#14213d;--tn-radius:4px;--tn-fs:15px;--tn-fw:500;--tn-py:10px;--tn-maxw:1200px;--tn-border:transparent;--tn-bw:0px;--tn-z:9990;--tn-align:center;
+	box-sizing:border-box;position:relative;width:100%;z-index:var(--tn-z);color:var(--tn-text);font-size:var(--tn-fs);font-weight:var(--tn-fw);line-height:1.4;
+	background:var(--tn-img,none) center/cover no-repeat,var(--tn-bg);
+	border:0 solid var(--tn-border);border-top-width:var(--tn-bw);border-bottom-width:var(--tn-bw);padding:var(--tn-py) 44px var(--tn-py) 16px}
+.topnote *{box-sizing:border-box}
+.topnote-js .topnote--pending{display:none}
+.topnote--shadow{box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.topnote--top.topnote--fixed{position:-webkit-sticky;position:sticky;top:var(--topnote-admin-offset,0px)}
+.topnote--bottom.topnote--fixed{position:fixed;left:0;bottom:0}
+.topnote__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--tn-align);gap:6px 14px;max-width:var(--tn-maxw);margin:0 auto;text-align:inherit}
+.topnote--notification{text-align:center}
+.topnote__icon,.topnote__emoji{display:inline-flex;align-items:center}
+.topnote__svg{display:block}
+.topnote__msgs{min-width:0}
+.topnote__msg{display:inline}
+.topnote__msg[hidden]{display:none}
+.topnote__msg a,.topnote__link{color:inherit;text-decoration:underline}
+.topnote__countdown{font-variant-numeric:tabular-nums;white-space:nowrap}
+.topnote__actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.topnote__btn,.topnote__coupon{display:inline-block;background:var(--tn-btn-bg);color:var(--tn-btn-text);border:0;border-radius:var(--tn-radius);padding:.4em .95em;font:inherit;font-weight:600;line-height:1.3;text-decoration:none;cursor:pointer}
+.topnote__coupon{background:transparent;color:inherit;border:1.5px dashed currentColor}
+.topnote__coupon-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em}
+.topnote__coupon-label{opacity:.8;font-size:.85em}
+.topnote__btn:hover,.topnote__coupon:hover{filter:brightness(1.08)}
+.topnote a:focus-visible,.topnote button:focus-visible,.topnote__reopen:focus-visible{outline:3px solid currentColor;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.35)}
+.topnote__close{position:absolute;top:50%;right:10px;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;opacity:.85}
+.topnote__close:hover{opacity:1;background:rgba(127,127,127,.25)}
+[dir=rtl] .topnote{padding:var(--tn-py) 16px var(--tn-py) 44px}
+[dir=rtl] .topnote__close{right:auto;left:10px}
+.topnote__reopen{position:fixed;right:12px;z-index:var(--tn-z);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--tn-bg);color:var(--tn-text);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.topnote__reopen[hidden]{display:none}
+.topnote__reopen--top{top:calc(var(--topnote-admin-offset,0px) + 12px)}
+.topnote__reopen--bottom{bottom:12px}
+.topnote-spacer{display:block;width:100%;pointer-events:none}
+.topnote--enter{animation:topnote-in .3s ease both}
+.topnote--pulse .topnote__btn{animation:topnote-pulse 2s ease-in-out infinite}
+@keyframes topnote-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes topnote-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* Sticky header (classes added by JS to the visitor's own header element). */
+.topnote-placeholder{display:block;width:100%;visibility:hidden;pointer-events:none}
+.topnote-stuck{position:fixed!important;top:var(--tn-top,0)!important;z-index:var(--tn-z,9990)!important;margin:0!important;box-sizing:border-box;max-width:100vw}
+.topnote-has-bg{background-color:var(--tn-s-bg)!important;background-image:none!important}
+.topnote-has-text{color:var(--tn-s-text)!important}
+.topnote-has-text a,.topnote-has-text .menu a{color:var(--tn-s-link)!important}
+.topnote-anim-slide{animation:topnote-slide var(--tn-dur,300ms) ease both}
+.topnote-anim-fade{animation:topnote-fade var(--tn-dur,300ms) ease both}
+.topnote-slid{transition:transform var(--tn-dur,300ms) ease}
+.topnote-hide{transform:translateY(calc(-100% - 12px))}
+@keyframes topnote-slide{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes topnote-fade{from{opacity:0}to{opacity:1}}
+
+@media (max-width:600px){.topnote{padding-left:12px;padding-right:40px}.topnote__inner{gap:6px 10px}}
+@media (prefers-reduced-motion:reduce){.topnote,.topnote *,.topnote-stuck,.topnote-slid{animation:none!important;transition:none!important}}
